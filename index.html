@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Thông tin Quản lý Tài sản - Đại học Quốc Gia</title>
+    
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-700 text-sm font-normal">
+
+    <!-- HEADER & NAVIGATION -->
+    <header class="fixed glass transition-all duration-300 w-full z-50 border-slate-200 border-b top-0 left-0">
+        <div class="w-full px-6 md:px-10 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 min-w-max cursor-pointer shrink-0" onclick="switchTab('home')">
+                <div class="w-10 h-10 bg-uni-blue rounded flex items-center justify-center text-white">
+                    <i data-lucide="university" class="w-6 h-6"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Đại học Quốc Gia</span>
+                    <span class="text-lg font-semibold text-uni-navy tracking-tight leading-none">Phòng Quản lý Tài sản</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden xl:flex items-center gap-2 text-xs font-medium text-slate-500 ml-auto">
+                <button class="nav-item flex items-center gap-2 px-4 py-2 rounded-full hover:text-uni-blue hover:bg-slate-50 transition-colors" onclick="switchTab('workflows')">
+                    <i data-lucide="git-branch" class="w-4 h-4"></i>
+                    Quy trình
+                </button>
+                <button class="nav-item flex items-center gap-2 px-4 py-2 rounded-full hover:text-uni-blue hover:bg-slate-50 transition-colors" onclick="switchTab('regulations')">
+                    <i data-lucide="scale" class="w-4 h-4"></i>
+                    Quy định
+                </button>
+                <button class="nav-item flex items-center gap-2 px-4 py-2 rounded-full hover:text-uni-blue hover:bg-slate-50 transition-colors" onclick="switchTab('forms')">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    Biểu mẫu
+                </button>
+                <button class="nav-item flex items-center gap-2 px-4 py-2 rounded-full hover:text-uni-blue hover:bg-slate-50 transition-colors" onclick="switchTab('legal')">
+                    <i data-lucide="book" class="w-4 h-4"></i>
+                    Văn bản
+                </button>
+                <button class="nav-item flex items-center gap-2 px-4 py-2 rounded-full hover:text-uni-blue hover:bg-slate-50 transition-colors" onclick="switchTab('evidence')">
+                    <i data-lucide="folder-check" class="w-4 h-4"></i>
+                    Minh chứng
+                </button>
+            </nav>
+
+            <!-- Search -->
+            <div class="hidden md:flex ml-6 w-64 relative group">
+                <input type="text" placeholder="Tìm kiếm..." class="w-full bg-slate-100 border border-transparent group-hover:border-slate-300 focus:bg-white focus:border-uni-blue rounded-full py-2 pl-9 pr-4 text-xs transition-all outline-none">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            </div>
+
+            <!-- Hamburger Menu (Mobile) -->
+            <button class="xl:hidden p-2 text-slate-600" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300 xl:hidden pt-24 px-6 flex flex-col gap-4 overflow-y-auto">
+             <button class="absolute top-6 right-6" onclick="toggleMobileMenu()"><i data-lucide="x" class="w-6 h-6"></i></button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('home')">Trang chủ</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('intro')">Giới thiệu</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('workflows')">Quy trình công tác</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('regulations')">Quy định - Quy chế</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('forms')">Biểu mẫu</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('evidence')">Minh chứng</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('legal')">Văn bản pháp quy</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('software')">Phần mềm QLTS</button>
+             <button class="text-left py-3 border-b border-slate-100 font-medium" onclick="mobileSwitch('contact')">Liên hệ</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="pt-20 min-h-screen">
+        <!-- Section containers - content will be loaded dynamically -->
+        <section id="home" class="tab-content active"></section>
+        <section id="intro" class="tab-content"></section>
+        <section id="workflows" class="tab-content"></section>
+        <section id="regulations" class="tab-content"></section>
+        <section id="forms" class="tab-content"></section>
+        <section id="evidence" class="tab-content"></section>
+        <section id="legal" class="tab-content"></section>
+        <section id="software" class="tab-content"></section>
+        <section id="contact" class="tab-content"></section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-uni-navy text-slate-300 pt-16 pb-8 text-sm">
+        <div class="container mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-slate-700 pb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6 text-white">
+                        <i data-lucide="university" class="w-6 h-6"></i>
+                        <span class="font-bold text-lg">ĐẠI HỌC QUỐC GIA</span>
+                    </div>
+                    <p class="text-xs leading-relaxed opacity-80 mb-6">
+                        Đơn vị đầu mối quản lý tài sản công, đảm bảo cơ sở vật chất phục vụ đào tạo và nghiên cứu khoa học chất lượng cao.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Liên hệ</h4>
+                    <p class="text-xs opacity-80">Email: qlts@vnu.edu.vn</p>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-xs opacity-50">
+                <p>© 2024 Phòng Quản lý Tài sản - ĐHQG.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Script -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
